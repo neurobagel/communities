@@ -81,22 +81,22 @@ def create_vocab_term_for_suffix(suffix: str, datatype: str) -> dict:
     # If id is in legacy NIDM terms, use the legacy label and id for now
     if suffix in LEGACY_NIDM_TERMS:
         legacy_term = LEGACY_NIDM_TERMS[suffix]
-        return {
-            "id": legacy_term["id"],
-            "name": legacy_term["name"],
-            "abbreviation": suffix,
-            "description": schema.objects.suffixes[suffix].description,
-            "data_type": [datatype],
-        }
+        term_id = legacy_term["id"]
+        term_name = legacy_term["name"]
+    else:
+        term_id = suffix
+        term_name = bids_suffix_info["display_name"]
 
     return {
-        "id": suffix,
-        "name": bids_suffix_info["display_name"],
+        "id": term_id,
+        "name": term_name,
         # TODO: Once https://github.com/neurobagel/planning/issues/329 is addressed,
         # can consider removing 'abbreviation' since it will be the same as the 'id'
         "abbreviation": suffix,
-        "description": bids_suffix_info["description"],
-        # Some suffixes are associated with multiple datatypes (e.g., "sbref")
+        "description": schema.objects.suffixes[suffix].description.rstrip(
+            "\n"
+        ),
+        # Some suffixes are associated with multiple datatypes (e.g., "sbref"),
         "data_type": [datatype],
     }
 
