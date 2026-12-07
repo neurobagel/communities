@@ -97,6 +97,7 @@ def create_vocab_term_for_suffix(suffix: str, datatype: str) -> dict:
             "\n"
         ),
         # Some suffixes are associated with multiple datatypes (e.g., "sbref"),
+        # we will filter these out and unpack the list to a string for the final JSON later
         "data_type": [datatype],
     }
 
