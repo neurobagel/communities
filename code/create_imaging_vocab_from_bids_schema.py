@@ -22,40 +22,40 @@ VOCAB_METADATA = {
     "version": "1.0.0",
 }
 
-LEGACY_NIDM_TERMS = [
-    {
+LEGACY_NIDM_TERMS = {
+    "T1w": {
         "name": "T1-weighted image",
         "id": "T1Weighted",
     },
-    {
+    "T2w": {
         "name": "T2-weighted image",
         "id": "T2Weighted",
     },
-    {
+    "dwi": {
         "name": "Diffusion-weighted image",
         "id": "DiffusionWeighted",
     },
-    {
+    "bold": {
         "name": "Blood-Oxygen-Level Dependent image",
         "id": "FlowWeighted",
     },
-    {
+    "asl": {
         "name": "Arterial Spin Labeling",
         "id": "ArterialSpinLabeling",
     },
-    {
+    "eeg": {
         "name": "Electroencephalography",
         "id": "Electroencephalography",
     },
-    {
+    "meg": {
         "name": "Magnetoencephalography",
         "id": "Magnetoencephalography",
     },
-    {
+    "pet": {
         "name": "Positron Emission Tomography",
         "id": "PositronEmissionTomography",
     },
-]
+}
 
 # For reference
 # INCLUDE_DATATYPES = ["anat", "dwi", "eeg", "emg", "func", "ieeg", "meg", "mrs", "nirs", "perf", "pet"]
@@ -79,11 +79,8 @@ def create_vocab_term_for_suffix(suffix: str, datatype: str) -> dict:
     bids_suffix_info = schema.objects.suffixes[suffix].to_dict()
 
     # If id is in legacy NIDM terms, use the legacy label and id for now
-    legacy_term_ids = [term["id"] for term in LEGACY_NIDM_TERMS]
-    if suffix in legacy_term_ids:
-        legacy_term = next(
-            term for term in LEGACY_NIDM_TERMS if term["id"] == suffix
-        )
+    if suffix in LEGACY_NIDM_TERMS:
+        legacy_term = LEGACY_NIDM_TERMS[suffix]
         return {
             "id": legacy_term["id"],
             "name": legacy_term["name"],
