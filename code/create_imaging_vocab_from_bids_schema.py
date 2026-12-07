@@ -16,11 +16,46 @@ logging.basicConfig(
 logger = logging.getLogger(__name__)
 
 VOCAB_METADATA = {
-    "namespace_prefix": "bids",
-    "namespace_url": "https://bids.neuroimaging.io/terms/",
-    "vocabulary_name": "BIDS imaging modalities",
+    "namespace_prefix": "nidm",
+    "namespace_url": "http://purl.org/nidash/nidm#",
+    "vocabulary_name": "Neurobagel vocabulary of imaging modality terms",
     "version": "1.0.0",
 }
+
+LEGACY_NIDM_TERMS = [
+    {
+        "name": "T1-weighted image",
+        "id": "T1Weighted",
+    },
+    {
+        "name": "T2-weighted image",
+        "id": "T2Weighted",
+    },
+    {
+        "name": "Diffusion-weighted image",
+        "id": "DiffusionWeighted",
+    },
+    {
+        "name": "Blood-Oxygen-Level Dependent image",
+        "id": "FlowWeighted",
+    },
+    {
+        "name": "Arterial Spin Labeling",
+        "id": "ArterialSpinLabeling",
+    },
+    {
+        "name": "Electroencephalography",
+        "id": "Electroencephalography",
+    },
+    {
+        "name": "Magnetoencephalography",
+        "id": "Magnetoencephalography",
+    },
+    {
+        "name": "Positron Emission Tomography",
+        "id": "PositronEmissionTomography",
+    },
+]
 
 # For reference
 # INCLUDE_DATATYPES = ["anat", "dwi", "eeg", "emg", "func", "ieeg", "meg", "mrs", "nirs", "perf", "pet"]
@@ -39,13 +74,31 @@ DEPRECATION_DESCRIPTORS = ["deprecated", "replaced", "**change:**"]
 schema = bst.schema.load_schema()
 
 
-def create_term_for_suffix(suffix: str, datatype: str) -> dict:
-    suffix_info = schema.objects.suffixes[suffix].to_dict()
+def create_vocab_term_for_suffix(suffix: str, datatype: str) -> dict:
+    """Create a Neurobagel vocabulary entry for a given BIDS suffix."""
+    bids_suffix_info = schema.objects.suffixes[suffix].to_dict()
+
+    # If id is in legacy NIDM terms, use the legacy label and id for now
+    legacy_term_ids = [term["id"] for term in LEGACY_NIDM_TERMS]
+    if suffix in legacy_term_ids:
+        legacy_term = next(
+            term for term in LEGACY_NIDM_TERMS if term["id"] == suffix
+        )
+        return {
+            "id": legacy_term["id"],
+            "name": legacy_term["name"],
+            "abbreviation": suffix,
+            "description": schema.objects.suffixes[suffix].description,
+            "data_type": [datatype],
+        }
+
     return {
         "id": suffix,
-        "name": suffix_info["display_name"],
-        "abbreviation": suffix,  # TODO: Can consider removing since 'id' will now always have the same value
-        "description": suffix_info["description"],
+        "name": bids_suffix_info["display_name"],
+        # TODO: Once https://github.com/neurobagel/planning/issues/329 is addressed,
+        # can consider removing 'abbreviation' since it will be the same as the 'id'
+        "abbreviation": suffix,
+        "description": bids_suffix_info["description"],
         # Some suffixes are associated with multiple datatypes (e.g., "sbref")
         "data_type": [datatype],
     }
@@ -96,7 +149,7 @@ def main():
                     if datatype not in terms[suffix]["data_type"]:
                         terms[suffix]["data_type"].append(datatype)
                 else:
-                    term = create_term_for_suffix(suffix, datatype)
+                    term = create_vocab_term_for_suffix(suffix, datatype)
                     # Exclude suffixes marked as deprecated in their description, to help avoid terms with duplicate labels
                     if any(
                         deprecation_descriptor in term["description"].lower()
