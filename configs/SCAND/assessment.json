@@ -1,0 +1,346 @@
+[
+  {
+    "namespace_prefix": "scand",
+    "namespace_url": "https://vocab.neurobagel.org/communities/scand/assessments/",
+    "vocabulary_name": "SCAND vocabulary of assessment terms",
+    "version": "1.0.0",
+    "terms": [
+      {
+        "id": "trm_001",
+        "name": "Schizotypal Personality Questionnaire",
+        "abbreviation": "SPQ",
+        "description": null,
+        "same_as": null
+      },
+      {
+        "id": "trm_002",
+        "name": "Scale for the Assessment of Negative Symptoms",
+        "abbreviation": "SANS",
+        "description": null,
+        "same_as": null
+      },
+      {
+        "id": "trm_003",
+        "name": "MATRICS Consensus Cognitive Battery",
+        "abbreviation": "MCCB",
+        "description": null,
+        "same_as": null
+      },
+      {
+        "id": "trm_004",
+        "name": "Awareness of Social Inference Test\u2013Revised",
+        "abbreviation": "TASIT-R",
+        "description": null,
+        "same_as": null
+      },
+      {
+        "id": "trm_005",
+        "name": "Reading the Mind in the Eyes Test",
+        "abbreviation": "RMET",
+        "description": null,
+        "same_as": null
+      },
+      {
+        "id": "trm_006",
+        "name": "Relationships Across Domains",
+        "abbreviation": "RAD",
+        "description": null,
+        "same_as": null
+      },
+      {
+        "id": "trm_007",
+        "name": "Penn Emotion Recognition Task-40",
+        "abbreviation": "ER-40",
+        "description": null,
+        "same_as": null
+      },
+      {
+        "id": "trm_008",
+        "name": "Interpersonal Reactivity Index",
+        "abbreviation": "IRI",
+        "description": null,
+        "same_as": null
+      },
+      {
+        "id": "trm_009",
+        "name": "Schedule for the Deficit Syndrome",
+        "abbreviation": "SDS",
+        "description": null,
+        "same_as": null
+      },
+      {
+        "id": "trm_010",
+        "name": "COWAT \u2013 Letter and Category Fluency",
+        "abbreviation": "COWAT",
+        "description": null,
+        "same_as": null
+      },
+      {
+        "id": "trm_011",
+        "name": "Calgary Depression Scale for Schizophrenia",
+        "abbreviation": "CDSS",
+        "description": null,
+        "same_as": null
+      },
+      {
+        "id": "trm_012",
+        "name": "Brief Psychiatric Rating Scale",
+        "abbreviation": "BPRS",
+        "description": null,
+        "same_as": null
+      },
+      {
+        "id": "trm_013",
+        "name": "The Birchwood Scale of Social Functioning",
+        "abbreviation": "BSFS",
+        "description": null,
+        "same_as": null
+      },
+      {
+        "id": "trm_014",
+        "name": "Quality of Life Scale ",
+        "abbreviation": "QLS",
+        "description": null,
+        "same_as": null
+      },
+      {
+        "id": "trm_015",
+        "name": "Repeatable Battery for the Assessment of Neuropsychological Status",
+        "abbreviation": "RBANS",
+        "description": null,
+        "same_as": null
+      },
+      {
+        "id": "trm_016",
+        "name": "Stroop Neuropsychological Screening Test",
+        "abbreviation": "SNST",
+        "description": null,
+        "same_as": null
+      },
+      {
+        "id": "trm_017",
+        "name": "Finger Tapping",
+        "abbreviation": "FT",
+        "description": null,
+        "same_as": null
+      },
+      {
+        "id": "trm_018",
+        "name": "Trail Making Test",
+        "abbreviation": "TMT",
+        "description": null,
+        "same_as": null
+      },
+      {
+        "id": "trm_019",
+        "name": "NIH toolbox",
+        "abbreviation": "NIH",
+        "description": null,
+        "same_as": null
+      },
+      {
+        "id": "trm_020",
+        "name": "California Verbal Learning and Memory Test",
+        "abbreviation": "CVLT-2",
+        "description": null,
+        "same_as": null
+      },
+      {
+        "id": "trm_021",
+        "name": "Positive and Negative Syndrome Scale",
+        "abbreviation": "PANSS",
+        "description": null,
+        "same_as": null
+      },
+      {
+        "id": "trm_022",
+        "name": "UCSD Performance-Based Skills Assessment",
+        "abbreviation": "UPSA",
+        "description": null,
+        "same_as": null
+      },
+      {
+        "id": "trm_023",
+        "name": "N-back Task Cognitive Assessment",
+        "abbreviation": "N-BACK",
+        "description": null,
+        "same_as": null
+      },
+      {
+        "id": "trm_024",
+        "name": "Task-switching Task",
+        "abbreviation": "TST",
+        "description": null,
+        "same_as": null
+      },
+      {
+        "id": "trm_025",
+        "name": "Spatial Capacity Task (SCAP)",
+        "abbreviation": "SCAP",
+        "description": null,
+        "same_as": null
+      },
+      {
+        "id": "trm_026",
+        "name": "Verbal Capacity Task (VCAP)",
+        "abbreviation": "VCAP",
+        "description": null,
+        "same_as": null
+      },
+      {
+        "id": "trm_027",
+        "name": "Delay Discounting Task (DDT)",
+        "abbreviation": "DDT",
+        "description": null,
+        "same_as": null
+      },
+      {
+        "id": "trm_028",
+        "name": "Balloon Analog Risk Task (BART)",
+        "abbreviation": "BART",
+        "description": null,
+        "same_as": null
+      },
+      {
+        "id": "trm_029",
+        "name": "Attention Network Task (ANT)",
+        "abbreviation": "ANT",
+        "description": null,
+        "same_as": null
+      },
+      {
+        "id": "trm_030",
+        "name": "Continuous Performance Go/NoGo Task (CPT)",
+        "abbreviation": "CPT",
+        "description": null,
+        "same_as": null
+      },
+      {
+        "id": "trm_031",
+        "name": "Stroop Color Word Task (SCWT)",
+        "abbreviation": "SCWT",
+        "description": null,
+        "same_as": null
+      },
+      {
+        "id": "trm_032",
+        "name": "Stop Signal Task (SST)",
+        "abbreviation": "SST",
+        "description": null,
+        "same_as": null
+      },
+      {
+        "id": "trm_033",
+        "name": "Scene Recognition Task",
+        "abbreviation": "SRT",
+        "description": null,
+        "same_as": null
+      },
+      {
+        "id": "trm_034",
+        "name": "Remember-Know Task",
+        "abbreviation": "RKT",
+        "description": null,
+        "same_as": null
+      },
+      {
+        "id": "trm_035",
+        "name": "Spatial Maintenance and Manipulation Task (SMNM)",
+        "abbreviation": "SMNM",
+        "description": null,
+        "same_as": null
+      },
+      {
+        "id": "trm_036",
+        "name": "Verbal Maintenance and Manipulation Task (VMNM)",
+        "abbreviation": "VMNM",
+        "description": null,
+        "same_as": null
+      },
+      {
+        "id": "trm_037",
+        "name": "Probabilistic Reversal Learning Task (PRLT)",
+        "abbreviation": "PRLT",
+        "description": null,
+        "same_as": null
+      },
+      {
+        "id": "trm_038",
+        "name": "Deterministic Reversal Learning Task (DRLT)",
+        "abbreviation": "DRLT",
+        "description": null,
+        "same_as": null
+      },
+      {
+        "id": "trm_040",
+        "name": "WMS-IV Symbol Span",
+        "abbreviation": "WMS-SS",
+        "description": null,
+        "same_as": null
+      },
+      {
+        "id": "trm_041",
+        "name": "WMS-IV Visual Reproduction",
+        "abbreviation": "WMS-VP",
+        "description": null,
+        "same_as": null
+      },
+      {
+        "id": "trm_042",
+        "name": "WAIS-IV Letter Number Sequencing",
+        "abbreviation": "WAIS-LNS",
+        "description": null,
+        "same_as": null
+      },
+      {
+        "id": "trm_043",
+        "name": "WMS-IV Digit Span",
+        "abbreviation": "WMS-DS",
+        "description": null,
+        "same_as": null
+      },
+      {
+        "id": "trm_044",
+        "name": "WAIS-IV Vocabulary",
+        "abbreviation": "WAIS-VC",
+        "description": null,
+        "same_as": null
+      },
+      {
+        "id": "trm_045",
+        "name": "WAIS-IV Matrix Reasoning",
+        "abbreviation": "WAIS-MR",
+        "description": null,
+        "same_as": null
+      },
+      {
+        "id": "trm_046",
+        "name": "Color Trails Test",
+        "abbreviation": "CTT",
+        "description": null,
+        "same_as": null
+      },
+      {
+        "id": "trm_047",
+        "name": "Young Mania Rating Scale-C",
+        "abbreviation": "YMRS",
+        "description": null,
+        "same_as": null
+      },
+      {
+        "id": "trm_048",
+        "name": "Scale for the Assessment of Positive Symptoms",
+        "abbreviation": "SAPS",
+        "description": null,
+        "same_as": null
+      },
+      {
+        "id": "trm_049",
+        "name": "Hamilton Psychiatric Rating Scale for Depression (HAMD-28)",
+        "abbreviation": "HAMD-28",
+        "description": null,
+        "same_as": null
+      }
+    ]
+  }
+]

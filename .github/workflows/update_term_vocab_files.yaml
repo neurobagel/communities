@@ -13,11 +13,9 @@ jobs:
       contents: read
     outputs:
       community_names: ${{ steps.get-config-dirs.outputs.community_names }}
-      # TODO: Remove this special workaround when we have >1 community (non-Neurobagel config)
-      num_communities: ${{ steps.get-config-dirs.outputs.num_communities }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Get community config directory names
         id: get-config-dirs
@@ -27,10 +25,6 @@ jobs:
             | grep -v "Neurobagel" \
             | jq -R . | jq -s -c .)
           echo "community_names=$community_names" >> "$GITHUB_OUTPUT"
-
-          # TODO: Remove this special workaround when we have >1 community (non-Neurobagel config)
-          num_communities=$(echo "$community_names" | jq length)
-          echo "num_communities=$num_communities" >> "$GITHUB_OUTPUT"
 
   update-terms:
     needs: define-matrix
@@ -44,7 +38,7 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Set up Python
         uses: astral-sh/setup-uv@v7
@@ -87,24 +81,20 @@ jobs:
           private-key: ${{ secrets.NB_BOT_KEY }}
 
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           token: ${{ steps.generate-token.outputs.token }}
 
+      # WARNING: If only 1 community succeeds the update-terms job (e.g., due to a transient Google API error),
+      # meaning there is only 1 artifact, this step will download the community config files directly into configs/
+      # because download-artifact doesn't create a named subdirectory for a single artifact.
+      # (see https://github.com/actions/download-artifact/issues/426 
+      # and https://github.com/actions/download-artifact/issues/455).
+      # This should happen rarely since create_term_vocab_from_gsheet.py has retry logic.
       - name: Download all artifacts
-        if: ${{ needs.define-matrix.outputs.num_communities != '1' }}
         uses: actions/download-artifact@v8
         with:
           path: configs
-
-      # TODO: Remove this special workaround when we have >1 community (non-Neurobagel config)
-      - name: Download single artifact
-        if: ${{ needs.define-matrix.outputs.num_communities == '1' }}
-        uses: actions/download-artifact@v8
-        with:
-          name: ${{ fromJson(needs.define-matrix.outputs.community_names)[0] }}
-          path: configs/${{ fromJson(needs.define-matrix.outputs.community_names)[0] }}
-
 
       - name: Get Neurobagel Bot App User ID
         id: get-user-id
