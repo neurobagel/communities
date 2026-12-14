@@ -20,6 +20,13 @@
         "data_type": "anat"
       },
       {
+        "id": "FLASH",
+        "name": "Fast-Low-Angle-Shot image",
+        "abbreviation": "FLASH",
+        "description": "FLASH (Fast-Low-Angle-Shot) is a vendor-specific implementation for spoiled\ngradient echo acquisition.\nIt is commonly used for rapid anatomical imaging and also for many different\nqMRI applications.\nWhen used for a single file, it does not convey any information about the\nimage contrast.\nWhen used in a file collection, it may result in conflicts across filenames of\ndifferent applications.\n**Change:** Removed from suffixes.",
+        "data_type": "anat"
+      },
+      {
         "id": "IRT1",
         "name": "Inversion recovery T1 mapping",
         "abbreviation": "IRT1",
@@ -258,6 +265,13 @@
         "data_type": "dwi"
       },
       {
+        "id": "S0map",
+        "name": "Projected baseline signal amplitude (S0) image",
+        "abbreviation": "S0map",
+        "description": "In arbitrary units (arbitrary).\nThis represents a model-based estimate of signal intensity\nin the absence of the contrast under investigation.\nFor a multi-echo sequence\n(for example, multi-echo spin echo T2 relaxometry or multi-echo fMRI),\nS0 maps index the baseline signal at a hypothetical echo time of zero\n(that is, in the absence of any T2 or T2-star decay).\nIn other words: the exponential of the intercept for a linear decay model\nacross log-transformed echos. For more information, please see, for example,\n[the tedana documentation](https://tedana.readthedocs.io/en/latest/\\\napproach.html#monoexponential-decay-model-fit).\nS0 maps are RECOMMENDED to use this suffix if derived from an ME-FMRI dataset.\nFor a diffusion-weighted sequence,\nS0 maps represent the model-based estimate of the signal intensity\nin the absence of any diffusion weighting;\nin other words, the image intensity at *b*=0\nas estimated by a diffusion model fit.",
+        "data_type": "dwi"
+      },
+      {
         "id": "colFA",
         "name": "Colored Fractional Anisotropy image",
         "abbreviation": "colFA",
@@ -293,6 +307,125 @@
         "data_type": "emg"
       },
       {
+        "id": "RB1COR",
+        "name": "RB1COR",
+        "abbreviation": "RB1COR",
+        "description": "Low resolution images acquired by the body coil\n(in the gantry of the scanner) and the head coil using identical acquisition\nparameters to generate a combined sensitivity map as described in\n[Papp et al. (2016)](https://doi.org/10.1002/mrm.26058).",
+        "data_type": "fmap"
+      },
+      {
+        "id": "RB1map",
+        "name": "RF receive sensitivity map",
+        "abbreviation": "RB1map",
+        "description": "In arbitrary units (arbitrary).\nRadio frequency (RF) receive (B1-) sensitivity maps are REQUIRED to use this\nsuffix regardless of the method used to generate them.\nRB1map intensity values are RECOMMENDED to be represented as percent\nmultiplicative factors such that Amplitude<sub>effective</sub> =\nB1-<sub>intensity</sub>\\*Amplitude<sub>ideal</sub>.",
+        "data_type": "fmap"
+      },
+      {
+        "id": "TB1AFI",
+        "name": "TB1AFI",
+        "abbreviation": "TB1AFI",
+        "description": "This method ([Yarnykh 2007](https://doi.org/10.1002/mrm.21120))\ncalculates a B1<sup>+</sup> map from two images acquired at interleaved (two)\nTRs with identical RF pulses using a steady-state sequence.",
+        "data_type": "fmap"
+      },
+      {
+        "id": "TB1DAM",
+        "name": "TB1DAM",
+        "abbreviation": "TB1DAM",
+        "description": "The double-angle B1<sup>+</sup> method\n([Insko and Bolinger 1993](https://doi.org/10.1006/jmra.1993.1133)) is based\non the calculation of the actual angles from signal ratios,\ncollected by two acquisitions at different nominal excitation flip angles.\nCommon sequence types for this application include spin echo and echo planar\nimaging.",
+        "data_type": "fmap"
+      },
+      {
+        "id": "TB1EPI",
+        "name": "TB1EPI",
+        "abbreviation": "TB1EPI",
+        "description": "This B1<sup>+</sup> mapping method\n([Jiru and Klose 2006](https://doi.org/10.1002/mrm.21083)) is based on two\nEPI readouts to acquire spin echo (SE) and stimulated echo (STE) images at\nmultiple flip angles in one sequence, used in the calculation of deviations\nfrom the nominal flip angle.",
+        "data_type": "fmap"
+      },
+      {
+        "id": "TB1RFM",
+        "name": "TB1RFM",
+        "abbreviation": "TB1RFM",
+        "description": "The result of a Siemens `rf_map` product sequence.\nThis sequence produces two images.\nThe first image appears like an anatomical image and the second output is a\nscaled flip angle map.",
+        "data_type": "fmap"
+      },
+      {
+        "id": "TB1SRGE",
+        "name": "TB1SRGE",
+        "abbreviation": "TB1SRGE",
+        "description": "Saturation-prepared with 2 rapid gradient echoes (SA2RAGE) uses a ratio of\ntwo saturation recovery images with different time delays,\nand a simulated look-up table to estimate B1+\n([Eggenschwiler et al. 2011](https://doi.org/10.1002/mrm.23145)).\nThis sequence can also be used in conjunction with MP2RAGE T1 mapping to\niteratively improve B1+ and T1 map estimation\n([Marques & Gruetter 2013](https://doi.org/10.1371/journal.pone.0069294)).",
+        "data_type": "fmap"
+      },
+      {
+        "id": "TB1TFL",
+        "name": "TB1TFL",
+        "abbreviation": "TB1TFL",
+        "description": "The result of a Siemens `tfl_b1_map` product sequence.\nThis sequence produces two images.\nThe first image appears like an anatomical image and the second output is a\nscaled flip angle map.",
+        "data_type": "fmap"
+      },
+      {
+        "id": "TB1map",
+        "name": "RF transmit field image",
+        "abbreviation": "TB1map",
+        "description": "In arbitrary units (arbitrary).\nRadio frequency (RF) transmit (B1+) field maps are REQUIRED to use this\nsuffix regardless of the method used to generate them.\nTB1map intensity values are RECOMMENDED to be represented as percent\nmultiplicative factors such that FlipAngle<sub>effective</sub> =\nB1+<sub>intensity</sub>\\*FlipAngle<sub>nominal</sub> .",
+        "data_type": "fmap"
+      },
+      {
+        "id": "epi",
+        "name": "EPI",
+        "abbreviation": "epi",
+        "description": "The phase-encoding polarity (PEpolar) technique combines two or more Spin Echo\nEPI scans with different phase encoding directions to estimate the underlying\ninhomogeneity/deformation map.",
+        "data_type": "fmap"
+      },
+      {
+        "id": "fieldmap",
+        "name": "Fieldmap",
+        "abbreviation": "fieldmap",
+        "description": "Some MR schemes such as spiral-echo imaging (SEI) sequences are able to\ndirectly provide maps of the *B<sub>0</sub>* field inhomogeneity.",
+        "data_type": "fmap"
+      },
+      {
+        "id": "magnitude",
+        "name": "Magnitude",
+        "abbreviation": "magnitude",
+        "description": "Field-mapping MR schemes such as gradient-recalled echo (GRE) generate a\nMagnitude image to be used for anatomical reference.\nRequires the existence of Phase, Phase-difference or Fieldmap maps.",
+        "data_type": "fmap"
+      },
+      {
+        "id": "magnitude1",
+        "name": "Magnitude (first echo)",
+        "abbreviation": "magnitude1",
+        "description": "Magnitude map generated by GRE or similar schemes, associated with the first\necho in the sequence.",
+        "data_type": "fmap"
+      },
+      {
+        "id": "magnitude2",
+        "name": "Magnitude (second echo)",
+        "abbreviation": "magnitude2",
+        "description": "Magnitude map generated by GRE or similar schemes, associated with the second\necho in the sequence.",
+        "data_type": "fmap"
+      },
+      {
+        "id": "phase1",
+        "name": "Phase (first echo)",
+        "abbreviation": "phase1",
+        "description": "Phase map generated by GRE or similar schemes, associated with the first\necho in the sequence.",
+        "data_type": "fmap"
+      },
+      {
+        "id": "phase2",
+        "name": "Phase (second echo)",
+        "abbreviation": "phase2",
+        "description": "Phase map generated by GRE or similar schemes, associated with the second\necho in the sequence.",
+        "data_type": "fmap"
+      },
+      {
+        "id": "phasediff",
+        "name": "Phase-difference",
+        "abbreviation": "phasediff",
+        "description": "Some scanners subtract the `phase1` from the `phase2` map and generate a\nunique `phasediff` file.\nFor instance, this is a common output for the built-in fieldmap sequence of\nSiemens scanners.",
+        "data_type": "fmap"
+      },
+      {
         "id": "FlowWeighted",
         "name": "Blood-Oxygen-Level Dependent image",
         "abbreviation": "bold",
@@ -304,6 +437,13 @@
         "name": "Cerebral blood volume image",
         "abbreviation": "cbv",
         "description": "Cerebral Blood Volume contrast (specialized T2\\* weighting or difference between T1 weighted images)",
+        "data_type": "func"
+      },
+      {
+        "id": "sbref",
+        "name": "Single-band reference image",
+        "abbreviation": "sbref",
+        "description": "Single-band reference for one or more multi-band `dwi` images.",
         "data_type": "func"
       },
       {
@@ -333,6 +473,132 @@
         "abbreviation": "markers",
         "description": "Another manufacturer-specific detail pertains to the KIT/Yokogawa/Ricoh\nsystem, which saves the MEG sensor coil positions in a separate file with two\npossible filename extensions  (`.sqd`, `.mrk`).\nFor these files, the `markers` suffix MUST be used.\nFor example: `sub-01_task-nback_markers.sqd`",
         "data_type": "meg"
+      },
+      {
+        "id": "2PE",
+        "name": "2-photon excitation microscopy",
+        "abbreviation": "2PE",
+        "description": "2-photon excitation microscopy imaging data",
+        "data_type": "micr"
+      },
+      {
+        "id": "BF",
+        "name": "Bright-field microscopy",
+        "abbreviation": "BF",
+        "description": "Bright-field microscopy imaging data",
+        "data_type": "micr"
+      },
+      {
+        "id": "CARS",
+        "name": "Coherent anti-Stokes Raman spectroscopy",
+        "abbreviation": "CARS",
+        "description": "Coherent anti-Stokes Raman spectroscopy imaging data",
+        "data_type": "micr"
+      },
+      {
+        "id": "CONF",
+        "name": "Confocal microscopy",
+        "abbreviation": "CONF",
+        "description": "Confocal microscopy imaging data",
+        "data_type": "micr"
+      },
+      {
+        "id": "DF",
+        "name": "Dark-field microscopy",
+        "abbreviation": "DF",
+        "description": "Dark-field microscopy imaging data",
+        "data_type": "micr"
+      },
+      {
+        "id": "DIC",
+        "name": "Differential interference contrast microscopy",
+        "abbreviation": "DIC",
+        "description": "Differential interference contrast microscopy imaging data",
+        "data_type": "micr"
+      },
+      {
+        "id": "FLUO",
+        "name": "Fluorescence microscopy",
+        "abbreviation": "FLUO",
+        "description": "Fluorescence microscopy imaging data",
+        "data_type": "micr"
+      },
+      {
+        "id": "MPE",
+        "name": "Multi-photon excitation microscopy",
+        "abbreviation": "MPE",
+        "description": "Multi-photon excitation microscopy imaging data",
+        "data_type": "micr"
+      },
+      {
+        "id": "NLO",
+        "name": "Nonlinear optical microscopy",
+        "abbreviation": "NLO",
+        "description": "Nonlinear optical microscopy imaging data",
+        "data_type": "micr"
+      },
+      {
+        "id": "OCT",
+        "name": "Optical coherence tomography",
+        "abbreviation": "OCT",
+        "description": "Optical coherence tomography imaging data",
+        "data_type": "micr"
+      },
+      {
+        "id": "PC",
+        "name": "Phase-contrast microscopy",
+        "abbreviation": "PC",
+        "description": "Phase-contrast microscopy imaging data",
+        "data_type": "micr"
+      },
+      {
+        "id": "PLI",
+        "name": "Polarized-light microscopy",
+        "abbreviation": "PLI",
+        "description": "Polarized-light microscopy imaging data",
+        "data_type": "micr"
+      },
+      {
+        "id": "SEM",
+        "name": "Scanning electron microscopy",
+        "abbreviation": "SEM",
+        "description": "Scanning electron microscopy imaging data",
+        "data_type": "micr"
+      },
+      {
+        "id": "SPIM",
+        "name": "Selective plane illumination microscopy",
+        "abbreviation": "SPIM",
+        "description": "Selective plane illumination microscopy imaging data",
+        "data_type": "micr"
+      },
+      {
+        "id": "SR",
+        "name": "Super-resolution microscopy",
+        "abbreviation": "SR",
+        "description": "Super-resolution microscopy imaging data",
+        "data_type": "micr"
+      },
+      {
+        "id": "TEM",
+        "name": "Transmission electron microscopy",
+        "abbreviation": "TEM",
+        "description": "Transmission electron microscopy imaging data",
+        "data_type": "micr"
+      },
+      {
+        "id": "XPCT",
+        "name": "X-ray Phase-Contrast Tomography",
+        "abbreviation": "XPCT",
+        "description": "X-ray phase-contrast tomography imaging data",
+        "data_type": "micr"
+      },
+      {
+        "id": "uCT",
+        "name": "Micro-CT",
+        "abbreviation": "uCT",
+        "description": "Micro-CT imaging data",
+        "data_type": "micr"
       },
       {
         "id": "mrsi",
