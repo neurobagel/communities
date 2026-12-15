@@ -1,6 +1,7 @@
 import argparse
 import json
 import logging
+import re
 from collections import defaultdict
 from pathlib import Path
 
@@ -71,7 +72,18 @@ EXCLUDE_DATATYPES = [
 ]
 DEPRECATION_DESCRIPTORS = ["deprecated", "replaced", "**change:**"]
 
+# Define pattern for Markdown links to the root directory of the BIDS specification
+# (which will not resolve here since it is a placeholder)
+# so we can strip it later
+SPEC_ROOT_LINK_REGEX = re.compile(r"\[([^\]]+)\]\(SPEC_ROOT[^)]*\)")
+
 schema = bst.schema.load_schema()
+
+
+def clean_suffix_description_formatting(text: str) -> str:
+    """Replace Markdown links to the BIDS SPEC_ROOT with just their link text and unwrap hard line breaks."""
+    text = SPEC_ROOT_LINK_REGEX.sub(r"\1", text)
+    return text.strip().replace("\n", " ")
 
 
 def create_vocab_term_for_suffix(suffix: str, datatype: str) -> dict:
@@ -93,8 +105,8 @@ def create_vocab_term_for_suffix(suffix: str, datatype: str) -> dict:
         # TODO: Once https://github.com/neurobagel/planning/issues/329 is addressed,
         # can consider removing 'abbreviation' since it will be the same as the 'id'
         "abbreviation": suffix,
-        "description": schema.objects.suffixes[suffix].description.rstrip(
-            "\n"
+        "description": clean_suffix_description_formatting(
+            schema.objects.suffixes[suffix].description
         ),
         # Some suffixes are associated with multiple datatypes (e.g., "sbref"),
         # we will filter these out and unpack the list to a string for the final JSON later
