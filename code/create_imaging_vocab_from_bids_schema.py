@@ -115,10 +115,14 @@ def create_vocab_term_for_suffix(suffix: str, datatype: str) -> dict:
 
 
 def get_terms_with_duplicate_labels(terms: list) -> dict:
+    """
+    Find terms with duplicate labels (case-insensitive) and return a dictionary of the
+    duplicated label to all terms that share it.
+    """
     terms_by_label = defaultdict(list)
 
     for term in terms:
-        key = term["name"].lower()
+        key = term["name"].casefold()
         terms_by_label[key].append(term)
 
     return {
